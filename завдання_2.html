@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Навчальний посібник з UI-компонентів - Квіткова крамниця «Пелюстка»</title>
+  <style>
+    :root {
+      --primary: #15803d;
+      --primary-hover: #166534;
+      --primary-light: #f0fdf4;
+      --accent: #be185d;
+      --accent-light: #fdf2f8;
+      --bg-page: #fafaf9;
+      --bg-card: #ffffff;
+      --text-main: #1c1917;
+      --text-muted: #57534e;
+      --border: #e7e5e4;
+      --danger: #dc2626;
+      --warning-bg: #fef9c3;
+      --warning-text: #854d0e;
+      --info-bg: #e0f2fe;
+      --info-text: #075985;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Бічна навігація */
+    .sidebar {
+      width: 280px;
+      background: var(--bg-card);
+      border-right: 1px solid var(--border);
+      padding: 24px 16px;
+      position: fixed;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .brand {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+      padding: 0 12px 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .sidebar nav a {
+      display: block;
+      padding: 8px 12px;
+      color: var(--text-muted);
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 4px;
+      transition: 0.2s;
+    }
+
+    .sidebar nav a:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    /* Основний контент */
+    .main-content {
+      margin-left: 280px;
+      padding: 40px;
+      max-width: 1040px;
+      width: 100%;
+    }
+
+    .page-header {
+      margin-bottom: 36px;
+    }
+
+    .page-header h1 {
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .page-header p {
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    /* Сегмент-картка для кожного пункту */
+    .segment {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-bottom: 36px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .segment-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .segment-header h2 {
+      font-size: 22px;
+    }
+
+    .tag-html {
+      font-family: monospace;
+      font-size: 12px;
+      background: #f5f5f4;
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+      color: var(--text-muted);
+    }
+
+    /* Навчальний блок (Теорія) */
+    .theory-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 16px 20px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 24px;
+      font-size: 14.5px;
+    }
+
+    .theory-box p {
+      margin-bottom: 8px;
+    }
+
+    .theory-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .theory-box ul {
+      margin-left: 20px;
+      margin-top: 6px;
+      color: var(--text-muted);
+    }
+
+    .theory-box li {
+      margin-bottom: 4px;
+    }
+
+    .variant-group {
+      margin-bottom: 24px;
+    }
+
+    .variant-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .variant-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .variant-note {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .demo-box {
+      background: #fafaf9;
+      border: 1px dashed #d6d3d1;
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    /* =========================================
+       1. RADIOBUTTON
+       ========================================= */
+    .std-radio {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .radio-cards {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .radio-card input { display: none; }
+    .radio-card-body {
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: 0.2s;
+      min-width: 170px;
+    }
+    .radio-card input:checked + .radio-card-body {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .radio-card-title { font-weight: 600; display: block; font-size: 14px; }
+    .radio-card-sub { font-size: 12px; color: var(--text-muted); }
+
+    .segmented {
+      display: inline-flex;
+      background: #e7e5e4;
+      padding: 4px;
+      border-radius: 9px;
+      flex-wrap: wrap;
+    }
+    .segmented label input { display: none; }
+    .segmented label span {
+      display: block;
+      padding: 6px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .segmented label input:checked + span {
+      background: #fff;
+      font-weight: 600;
+      color: var(--primary);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+
+    /* =========================================
+       2. CHECKBOX
+       ========================================= */
+    .switch-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #d6d3d1;
+      border-radius: 24px;
+      transition: 0.3s;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.3s;
+    }
+    .switch input:checked + .slider { background: var(--primary); }
+    .switch input:checked + .slider::before { transform: translateX(20px); }
+
+    .chip-cb input { display: none; }
+    .chip-cb span {
+      display: inline-block;
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .chip-cb input:checked + span {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* =========================================
+       3. TEXT INPUT
+       ========================================= */
+    .input-outlined {
+      padding: 10px 12px;
+      border: 1px solid #d6d3d1;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+      outline: none;
+    }
+    .input-outlined:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.15);
+    }
+
+    .input-filled {
+      padding: 10px 12px;
+      border: none;
+      border-bottom: 2px solid #a8a29e;
+      background: #e7e5e4;
+      border-radius: 8px 8px 0 0;
+      font-size: 14px;
+      outline: none;
+    }
+    .input-filled:focus {
+      border-bottom-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .input-underlined {
+      padding: 10px 4px;
+      border: none;
+      border-bottom: 2px solid #d6d3d1;
+      background: transparent;
+      font-size: 14px;
+      outline: none;
+    }
+    .input-underlined:focus {
+      border-bottom-color: var(--primary);
+    }
+
+    .floating-group { position: relative; }
+    .floating-group input {
+      padding: 16px 12px 6px;
+      border: 1px solid #d6d3d1;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      background: #fff;
+    }
+    .floating-group label {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      font-size: 14px;
+      color: var(--text-muted);
+      pointer-events: none;
+      transition: 0.2s;
+    }
+    .floating-group input:focus + label,
+    .floating-group input:not(:placeholder-shown) + label {
+      top: 4px;
+      font-size: 10px;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* =========================================
+       4. TABS
+       ========================================= */
+    .tabs-container { width: 100%; }
+    .tabs-line-nav {
+      display: flex;
+      border-bottom: 2px solid var(--border);
+      gap: 20px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .tab-line-btn {
+      background: none;
+      border: none;
+      padding: 8px 4px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+    }
+    .tab-line-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .tabs-pill-nav {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .tab-pill-btn {
+      background: #e7e5e4;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tab-pill-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .tabs-folder-nav {
+      display: flex;
+      gap: 4px;
+      margin-bottom: -1px;
+    }
+    .tab-folder-btn {
+      background: #f5f5f4;
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 8px 8px 0 0;
+      font-size: 13px;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .tab-folder-btn.active {
+      background: #fff;
+      border-bottom-color: #fff;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .tab-content {
+      display: none;
+      background: #fff;
+      padding: 14px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .tab-content.folder-panel {
+      border-top-left-radius: 0;
+    }
+    .tab-content.active { display: block; }
+
+    /* =========================================
+       5. BUTTON
+       ========================================= */
+    .btn {
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline { background: #fff; border-color: var(--primary); color: var(--primary); }
+    .btn-outline:hover { background: var(--primary-light); }
+    .btn-ghost { background: transparent; color: var(--text-main); }
+    .btn-ghost:hover { background: #e7e5e4; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-pill { border-radius: 999px; }
+    .btn-icon { width: 38px; height: 38px; padding: 0; justify-content: center; border-radius: 50%; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* =========================================
+       6. TEXT LABEL & BADGES
+       ========================================= */
+    .badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge-success { background: #dcfce7; color: #166534; }
+    .badge-warning { background: var(--warning-bg); color: var(--warning-text); }
+    .badge-danger { background: #fee2e2; color: #991b1b; }
+    .badge-info { background: var(--info-bg); color: var(--info-text); }
+
+    /* =========================================
+       7. LINKS
+       ========================================= */
+    .link-inline { color: var(--primary); text-decoration: underline; }
+    .link-nav { color: var(--text-main); text-decoration: none; font-weight: 500; }
+    .link-nav:hover { color: var(--primary); text-decoration: underline; }
+    .link-btn {
+      display: inline-block;
+      padding: 8px 14px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* =========================================
+       8. TOOLTIP
+       ========================================= */
+    .tooltip {
+      position: relative;
+      display: inline-block;
+      border-bottom: 1px dashed var(--primary);
+      color: var(--primary);
+      cursor: help;
+      font-weight: 500;
+    }
+    .tooltip .tip-text {
+      visibility: hidden;
+      opacity: 0;
+      background: #1c1917;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 400;
+      padding: 6px 10px;
+      border-radius: 8px;
+      position: absolute;
+      z-index: 20;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+      pointer-events: none;
+    }
+    .tooltip:hover .tip-text { visibility: visible; opacity: 1; }
+    .tip-top { bottom: 130%; left: 50%; transform: translateX(-50%); }
+    .tip-bottom { top: 130%; left: 50%; transform: translateX(-50%); }
+    .tip-left { right: 110%; top: 50%; transform: translateY(-50%); }
+    .tip-right { left: 110%; top: 50%; transform: translateY(-50%); }
+
+    /* =========================================
+       9. DROPDOWN LIST
+       ========================================= */
+    .select-std {
+      padding: 9px 12px;
+      border: 1px solid #d6d3d1;
+      border-radius: 8px;
+      background: #fff;
+      font-size: 14px;
+      min-width: 210px;
+    }
+    .dropdown-menu-wrap { position: relative; display: inline-block; }
+    .dropdown-list {
+      display: none;
+      position: absolute;
+      top: 110%;
+      left: 0;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+      min-width: 215px;
+      z-index: 30;
+      overflow: hidden;
+    }
+    .dropdown-list.show { display: block; }
+    .dropdown-list a {
+      display: block;
+      padding: 10px 14px;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .dropdown-list a:hover { background: var(--primary-light); color: var(--primary); }
+
+    /* =========================================
+       10. DATA GRID
+       ========================================= */
+    .grid-wrapper { width: 100%; overflow-x: auto; }
+    .grid-controls {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .data-grid {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      font-size: 14px;
+      border: 1px solid var(--border);
+    }
+    .data-grid th, .data-grid td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .data-grid th {
+      background: #f5f5f4;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+    .data-grid th:hover { background: #e7e5e4; }
+    .data-grid tbody tr:nth-child(even) { background: #fafaf9; }
+    .data-grid tbody tr:hover { background: var(--primary-light); }
+    .editable-cell { cursor: text; border-bottom: 1px dotted #a8a29e; }
+
+    @media (max-width: 768px) {
+      body { flex-direction: column; }
+      .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .main-content { margin-left: 0; padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Бічна навігація -->
+  <aside class="sidebar">
+    <div class="brand">
+      Крамниця «Пелюстка»
+      <span>Навчальний довідник UI-елементів</span>
+    </div>
+    <nav>
+      <a href="#radiobutton">1. Radiobutton</a>
+      <a href="#checkbox">2. Checkbox</a>
+      <a href="#text-input">3. Text input</a>
+      <a href="#tabs">4. Tabs</a>
+      <a href="#button">5. Button</a>
+      <a href="#text-label">6. Text label</a>
+      <a href="#link">7. Link</a>
+      <a href="#tooltip">8. Tooltip</a>
+      <a href="#dropdown">9. Dropdown list</a>
+      <a href="#datagrid">10. Data grid</a>
+    </nav>
+  </aside>
+
+  <!-- Основний контент -->
+  <main class="main-content">
+    <header class="page-header">
+      <h1>Навчальний посібник з UI-компонентів</h1>
+      <p>Теорія проектування інтерфейсів (що це, для чого потрібно, які бувають форми) на прикладі єдиного проекту — онлайн-магазину квітів «Пелюстка».</p>
+    </header>
+
+    <!-- 1. RADIOBUTTON -->
+    <section id="radiobutton" class="segment">
+      <div class="segment-header">
+        <h2>1. Radiobutton (Радіокнопка / Перемикач)</h2>
+        <span class="tag-html">&lt;input type="radio"&gt;</span>
+      </div>
+      <div class="theory-box">
+        <p><strong>Що це:</strong> Елемент керування, який дозволяє користувачеві обрати <strong>лише один</strong> варіант із групи взаємовиключних опцій.</p>
+        <p><strong>Для чого використовується:</strong> Коли вибір одного пункту автоматично скасовує інший (наприклад, спосіб доставки чи розмір букета). Рекомендується використовувати для списків від 2 до 5 варіантів, щоб усі опції були одразу перед очима.</p>
+      </div>
+
+      <div class="variant-group">
+        <div class="variant-title">Вид 1: Класична радіокнопка (Standard Radio)</div>
+        <div class="variant-note">Стандартний круглий індикатор із текстовим підписом. Підтримує активний, неактивний та заблокований (disabled) стани.</div>
+        <div class="demo-box">
+          <label class="std-radio"><input type="radio" name="delivery_type" checked> Кур’єрська доставка</label>
+          <label class="std-radio"><input type="radio" name="delivery_type"> Самовивіз із крамниці</label>
+          <label class="std-radio"><input type="radio" name="delivery_type" disabled> Нічна доставка (недоступно)</label>
+        </div>
+      </div>
+
+      <div class="variant-group">
+        <div class="variant-title">Вид 2: Картки вибору (Radio Cards / Tiles)</div>
+        <div class="variant-note">Великі клікабельні блоки. Застосовуються, коли кожен варіант має додатковий опис, ціну або склад.</div>
+        <div class="demo-box">
+          <div class="radio-cards">
+            <label class="radio-card">
+              <input type="radio" name="bouquet_size" checked>
+              <div class="radio-card-body">
+                <span class="radio-card-title">Стандарт (15 квіток)</span>
+                <span class="radio-card-sub">950 ₴ • Крафт-папір</span>
+              </div>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="bouquet_size">
+              <div class="radio-card-body">
+                <span class="radio-card-title">Люкс (25 квіток)</span>
+                <span class="radio-card-sub">1 500 ₴ • Атласна стрічка</span>
+              </div>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="bouquet_size">
+              <div class="radio-card-body">
+                <span class="radio-card-title">VIP (51 квітка)</span>
+                <span class="radio-card-sub">2 900 ₴ • Капелюшна коробка</span>
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="variant-group">
+        <div class="variant-title">Вид 3: Сегментований контрол (Segmented Control)</div>
+        <div class="variant-note">Кнопки, об’єднані в єдину панель. Компактно економить місце по вертикалі.</div>
+        <div class="demo-box">
+          <div class="segmented">
+            <label><input type="radio" name="sub_period" checked><span>Щотижня</span></label>
+            <label><input type="radio" name="sub_period"><span>Раз на 2 тижні</span></label>
+            <label><input type="radio" name="sub_period"><span>Щомісяця</span></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CHECKBOX -->
+    <section id="checkbox" class="segment">
+      <div class="segment-header">
+        <h2>2. Checkbox (Чекбокс / Прапорець)</h2>
+        <span class="tag-html">&lt;input type="checkbox"&gt;</span>
+      </div>
+      <div class="theory-box">
+        <p><strong>Що це:</strong> Елемент керування для вибору <strong>довільної кількості</strong> незалежних опцій (від нуля до всіх) або для підтвердження згоди.</p>
+        <p><strong>Для чого використовується:</strong> Для вибору додаткових послуг до товару, фільтрації каталогу та налаштувань. На відміну від радіокнопки, має 3 стани: вибрано (<code>checked</code>), не вибрано (<code>unchecked</code>) та невизначений/проміжний стан (<code>indeterminate</code>).</p>
+      </div>
+
+      <div class="variant-group">
+        <div class="variant-title">Вид 1: Стандартні квадратні прапорці (включно зі станом Indeterminate)</div>
+        <div class="variant-note">Третій прапорець демонструє проміжний стан — коли у списку обрано лише частину підкатегорій.</div>
+        <div class="demo-box">
+          <label class="std-radio"><input type="checkbox" checked> Підживлення для зрізаних квітів</label>
+          <label class="std-radio"><input type="checkbox"> Фірмова листівка</label>
+          <label class="std-radio"><input type="checkbox" id="flowers-indet"> Кімнатні рослини (обрано 2 з 5)</label>
+        </div>
+      </div>
+
+      <div class="variant-group">
+        <div class="variant-title">Вид 2: Перемикач-тумблер (Toggle Switch)</div>
+        <div class="variant-note">Візуальна форма чекбокса, яка спрацьовує миттєво (без натискання кнопки «Зберегти») і працює за принципом «Увімкнено / Вимкнено».</div>
+        <div class="demo-box">
+          <label class="switch-wrap">
+            <span class="switch"><input type="checkbox" checked><span class="slider"></span></span>
+            <span>Доставка-сюрприз (анонімно)</span>
+          </label>
+          <label class="switch-wrap">
+            <span class="switch"><input type="checkbox"><span class="slider"></span></span>
+            <span>Фото букета у месенджер перед виїздом кур’єра</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="variant-group">
+        <div class="variant-title">Вид 3: Чіпси-фільтри (Filter Chips)</div>
+        <div class="variant-note">Кнопки-капсули для швидкого множинного відбору тегів у каталозі.</div>
+        <div class="demo-box">
+          <label class="chip-cb"><input type="checkbox" checked><span>Півонії</span></label>
+          <label class="chip-cb"><input type="checkbox"><span>Евкаліпт</span></label>
+          <label class="chip-cb"><input type="checkbox" checked><span>Сухоцвіти</span></label>
+          <label class="chip-cb"><input type="checkbox"><span>Для офісу</span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TEXT INPUT -->
+    <section id="text-input" class="segment">
+      <div class="segment-header">
+        <h2>3. Text input (Текстове поле)</h2>
+        <span class="tag-html">&lt;input&gt; / &lt;textarea&gt;</span>
+      </div>
+      <div class="theory-box">
+        <p><strong>Що це:</strong> Поле для введення символьної, числової або спеціалізованої інформації з клавіатури.</p>
+        <p><strong>Для чого використовується:</strong> Збір контактних даних клієнта, пошук по сайту, написання тексту привітання. Правильний вибір атрибута <code>type</code> (<code>tel</code>, <code>email</code>, <code>number</code>) автоматично відкриває потрібну розкладку клавіатури на смартфонах.</p>
+      </div>
+
+      <div class="variant-group">
+        <div class="variant-title">Вид 1: Візуальні форми полів (Outlined, Filled, Underlined, Floating Label)</div>
+        <div class="variant-note">Чотири основні стилі оформлення полів у сучасних дизайн-системах.</div>
+        <div class="demo-box">
+          <input type="text" class="input-outlined" placeholder="Outlined (у рамці): Вулиця">
+          <input type="text" class="input-filled" placeholder="Filled (із заливкою): Під’їзд">
+          <input type="text" class="input-underlined" placeholder="Underlined (лінія): Квартира">
+          <div class="floating-group">
+            <input type="text" id="recipient_name" placeholder=" ">
+            <label for="recipient_name">Плаваючий заголовок: Отримувач</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="variant-group">
+        <div class="variant-title">Вид 2: Спеціалізовані типи даних та багаторядкове поле (Textarea)</div>
+        <div class="variant-note">Поля з валідацією формату (телефон, пошук, лічильник) та поле для довгого тексту.</div>
+        <div class="demo-box">
+          <input type="tel" class="input-outlined" placeholder="+38 (0__) ___-__-__">
+          <input type="search" class="input-outlined" placeholder="Пошук букета...">
+          <input type="number" class="input-outlined" placeholder="Кількість ваз" min="1" max="50" style="width: 145px;">
+          <textarea class="input-outlined" rows="2" placeholder="Текст побажання на листівці (Textarea)..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TABS -->
+    <section id="tabs" class="segment">
+      <div class="segment-header">
+        <h2>4. Tabs (Вкладки)</h2>
+        <span class="tag-html">role="tablist"</span>
+      </div>
+      <div class="theory-box">
+        <p><strong>Що це:</strong> Компонент навігації, який розбиває великий обсяг пов’язаного контенту на окремі панелі в межах одного екрана.</p>
+        <p><strong>Для чого використовується:</strong> Щоб не перевантажувати сторінку довгим скролом і дозволити користувачеві миттєво перемикатися між розділами (наприклад, опис складу букета, правила догляду та умови доставки) без перезавантаження сторінки.</p>
+      </div>
+
+      <div class="variant-group">
+        <div class="variant-title">Вид 1: Лінійні вкладки (Underlined Tabs)</div>
+        <div class="variant-note">Активна вкладка підкреслюється кольоровою лінією знизу.</div>
+        <div class="demo-box">
+          <div class="tabs-container" data-tab-group="bouquet_tabs">
+            <div class="tabs-line-nav">
+              <button class="tab-line-btn active" onclick="switchTab('bouquet_tabs', 0)">Склад букета</button>
+              <button class="tab-line-btn" onclick="switchTab('bouquet_tabs', 1)">Догляд за квітами</button>
+              <button class="tab-line-btn" onclick="switchTab('bouquet_tabs', 2)">Умови доставки</button>
+            </div>
+            <div class="tab-content active">Ранункулюси (7 шт.), кущова троянда (5 шт.), евкаліпт, стрічка з натурального шовку.</div>
+            <div class="tab-content">Підріжте стебла під кутом 45°, налийте прохолодну воду та міняйте її кожні 2 дні.</div>
+            <div class="tab-content">Безкоштовна доставка по місту при замовленні від 1 800 ₴. Час доставки — від 90 хвилин.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="variant-group">
+        <div class="variant-title">Вид 2: Капсульні вкладки (Pill Tabs)</div>
+        <div class="variant-note">Вкладки у формі округлих кнопок-плашок.</div>
+        <div class="demo-box">
+          <div class="tabs-container" data-tab-group="catalog_tabs">
+            <div class="tabs-pill-nav">
+              <button class="tab-pill-btn active" onclick="switchTab('catalog_tabs', 0)">Авторські букети</button>
+              <button class="tab-pill-btn" onclick="switchTab('catalog_tabs', 1)">Кімнатні рослини</button>
+              <button class="tab-pill-btn" onclick="switchTab('catalog_tabs', 2)">Вази та кашпо</button>
+            </div>
+            <div class="tab-content active">Сезонні композиції, зібрані флористами щодня зі свіжої поставки.</div>
+            <div class="tab-content">Монстери, фікуси, заміокулькаси та сукуленти у керамічних горщиках.</div>
+            <div class="tab-content">Скляні циліндри, фактурна кераміка та подарункові пакети.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="variant-group">
+        <div class="variant-title">Вид 3: Карткові вкладки-папки (Folder / Enclosed Tabs)</div>
+        <div class="variant-note">Імітують паперові вкладки в теці, візуально зливаючись із рамкою контентного блоку.</div>
+        <div class="demo-box">
+          <div class="tabs-container" data-tab-group="folder_tabs">
+            <div class="tabs-folder-nav">
+              <button class="tab-folder-btn active" onclick="switchTab('folder_tabs', 0)">Оплата карткою</button>
+              <button class="tab-folder-btn" onclick="switchTab('folder_tabs', 1)">Безготівковий рахунок</button>
+            </div>
+            <div class="tab-content folder-panel active">Миттєва оплата через Apple Pay, Google Pay або за номером картки.</div>
+            <div class="tab-content folder-panel">Формування рахунку-фактури для корпоративних клієнтів та оформлення офісів.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BUTTON -->
+    <section id="button" class="segment">
+      <div class="segment-header">
+        <h2>5. Button (Кнопка)</h2>
+        <span class="tag-html">&lt;button&gt;</span>
+      </div>
+      <div class="theory-box">
+        <p><strong>Що це:</strong> Інтерактивний елемент, натискання на який ініціює певну дію в системі (відправка форми, додавання товару в кошик, видалення).</p>
+        <p><strong>Для чого використовується:</strong> Керування сценаріями користувача. В інтерфейсах кнопки будуються за <strong>візуальною ієрархією</strong>: на одному екрані має бути лише одна головна кнопка (Primary), щоб не розсіювати увагу.</p>
+      </div>
+
+      <div class="variant-group">
+        <div class="variant-title">Вид 1: За візуальною ієрархією (Primary, Secondary, Ghost, Danger, Disabled)</div>
+        <div class="variant-note">Різна контрастність підказує користувачеві пріоритет та безпечність дії.</div>
+        <div class="demo-box">
+          <button class="btn btn-primary">Primary (Замовити)</button>
+          <button class="btn btn-outline">Secondary (В обране)</button>
+          <button class="btn btn-ghost">Ghost (Поділитися)</button>
+          <button class="btn btn-danger">Danger (Видалити)</button>
+          <button class="btn btn-primary" disabled>Disabled (Недоступно)</button>
+        </div>
+      </div>
+
+      <div class="variant-group">
+        <div class="variant-title">Вид 2: За геометричною формою (Капсула та Іконкові кнопки)</div>
+        <div class="variant-note">Використовуються для акцентних закликів до дії (CTA) та компактних панелей інструментів.</div>
+        <div class="demo-box">
+          <button class="btn btn-primary btn-pill">Капсульна кнопка (Купити в 1 клік)</button>
+          <button class="btn btn-outline btn-icon" title="Збільшити кількість">+</button>
+          <button class="btn btn-primary btn-icon" title="Відкрити кошик">🛒</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TEXT LABEL -->
+    <section id="text-label" class="segment">
+      <div class="segment-header">
+        <h2>6. Text label (Текстова мітка та статус-бейдж)</h2>
+        <span class="tag-html">&lt;label&gt; / &lt;span class="badge"&gt;</span>
+      </div>
+      <div class="theory-box">
+        <p><strong>Що це:</strong> Текстовий елемент, який або пояснює призначення поля введення, або виступає компактним візуальним індикатором стану об’єкта.</p>
+        <p><strong>Для чого використовується:</strong> У формах тег <code>&lt;label&gt;</code> критично важливий для доступності (Accessibility) — клік по тексту автоматично активує пов’язане поле. Бейджі (Badges) допомагають миттєво зчитувати статус замовлення за кольором.</p>
+      </div>
+
+      <div class="variant-group">
+        <div class="variant-title">Вид 1: Мітка поля форми (Form Label з індикатором обов’язковості)</div>
+        <div class="variant-note">Спробуйте натиснути на напис «Бажана дата доставки» — курсор одразу перейде в поле.</div>
+        <div class="demo-box" style="flex-direction: column; align-items: flex-start;">
+          <div style="width: 100%; max-width: 340px;">
+            <label for="delivery_date" style="display: block; font-weight: 600; font-size: 14px; margin-bottom: 4px;">
+              Бажана дата доставки <span style="color: var(--danger);">*</span>
+            </label>
+            <input id="delivery_date" type="date" class="input-outlined" style="width: 100%;">
+            <span style="font-size: 12px; color: var(--text-muted);">Обов’язкове поле позначається червоною зірочкою (*).</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="variant-group">
+        <div class="variant-title">Вид 2: Статус-лейбли / Бейджі (Status Badges)</div>
+        <div class="variant-note">Кольорове кодування станів: зелений (успіх), жовтий (процес), червоний (скасування), синій (інформація).</div>
+        <div class="demo-box">
+          <span class="badge badge-success">Доставлено</span>
+          <span class="badge badge-warning">Флорист збирає</span>
+          <span class="badge badge-danger">Скасовано</span>
+          <span class="badge badge-info">Свіжа поставка</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. LINK -->
+    <section id="link" class="segment">
+      <div class="segment-header">
+        <h2>7. Link (Посилання / Гіперпосилання)</h2>
+        <span class="tag-html">&lt;a href="..."&gt;</span>
+      </div>
+      <div class="theory-box">
+        <p><strong>Що це:</strong> Базовий навігаційний елемент вебу для переходу на іншу сторінку, до певного розділу поточної сторінки (якір) або для завантаження файлу.</p>
+        <p><strong>Для чого використовується:</strong> Головна відмінність від кнопки (Button): <strong>посилання веде до ресурсу</strong> (і його можна відкрити в новій вкладці), а кнопка виконує дію з даними.</p>
+      </div>
+
+      <div class="variant-group">
+        <div class="variant-title">Види посилань: Внутрішньотекстове, Навігаційне, Зовнішнє, Якір-кнопка</div>
+        <div class="variant-note">Різні візуальні форми залежно від контексту розміщення на сторінці.</div>
+        <div class="demo-box">
+          <span>Внутрішньотекстове: прочитайте <a href="#link" class="link-inline">правила заміни квітів</a>.</span>
+          <a href="#tabs" class="link-nav">Навігаційне (без підкреслення до наведення)</a>
+          <a href="https://example.com" target="_blank" rel="noopener" class="link-inline">Зовнішній ресурс ↗</a>
+          <a href="#datagrid" class="link-btn">Якір у вигляді кнопки ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TOOLTIP -->
+    <section id="tooltip" class="segment">
+      <div class="segment-header">
+        <h2>8. Tooltip (Спливаюча підказка)</h2>
+        <span class="tag-html">role="tooltip"</span>
+      </div>
+      <div class="theory-box">
+        <p><strong>Що це:</strong> Невелике інформаційне віконце, що з’являється при наведенні курсора (<code>hover</code>) або фокусі на елементі.</p>
+        <p><strong>Для чого використовується:</strong> Для пояснення незнайомих термінів, іконок без тексту або додаткових умов, щоб не перевантажувати основний інтерфейс зайвим текстом.</p>
+      </div>
+
+      <div class="variant-group">
+        <div class="variant-title">Види за позиціонуванням (Top, Bottom, Left, Right)</div>
+        <div class="variant-note">Наведіть курсор на підкреслені флористичні терміни, щоб побачити підказки з різних боків.</div>
+        <div class="demo-box" style="gap: 32px; padding: 36px 24px;">
+          <span class="tooltip">
+            Зверху: Кризал
+            <span class="tip-text tip-top">Поживний порошок, що подовжує життя квітів у вазі</span>
+          </span>
+
+          <span class="tooltip">
+            Знизу: Аквабокс
+            <span class="tip-text tip-bottom">Тимчасова ваза з водою для транспортування букета</span>
+          </span>
+
+          <span class="tooltip">
+            Зліва: Флористична губка
+            <span class="tip-text tip-left">Піафлор — матеріал, що утримує вологу в кошиках</span>
+          </span>
+
+          <span class="tooltip">
+            Справа: Монобукет
+            <span class="tip-text tip-right">Композиція з квітів лише одного виду та сорту</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. DROPDOWN LIST -->
+    <section id="dropdown" class="segment">
+      <div class="segment-header">
+        <h2>9. Dropdown list (Випадаючий список)</h2>
+        <span class="tag-html">&lt;select&gt; / &lt;datalist&gt;</span>
+      </div>
+      <div class="theory-box">
+        <p><strong>Що це:</strong> Компактний елемент керування, який приховує перелік варіантів до моменту кліку по ньому.</p>
+        <p><strong>Для чого використовується:</strong> Економія місця на екрані, коли варіантів вибору багато (зазвичай понад 5–6 пунктів) або коли потрібно надати список дій для конкретного об’єкта.</p>
+      </div>
+
+      <div class="variant-group">
+        <div class="variant-title">Вид 1: Нативний Select із групуванням та Поле з автодоповненням (Combobox / Datalist)</div>
+        <div class="variant-note">Лівий список групує пункти за категоріями, правий дозволяє фільтрувати варіанти введенням тексту.</div>
+        <div class="demo-box">
+          <select class="select-std">
+            <option value="" disabled selected>Оберіть район доставки...</option>
+            <optgroup label="Центральні райони">
+              <option>Печерський</option>
+              <option>Шевченківський</option>
+              <option>Подільський</option>
+            </optgroup>
+            <optgroup label="Інші райони">
+              <option>Оболонський</option>
+              <option>Голосіївський</option>
+            </optgroup>
+          </select>
+
+          <input list="flower_varieties" class="input-outlined" placeholder="Пошук сорту (введіть Троянда)...">
+          <datalist id="flower_varieties">
+            <option value="Троянда Меморі Лейн">
+            <option value="Тюльпан Стронг Голд">
+            <option value="Гортензія блакитна">
+            <option value="Еустома біла">
+          </datalist>
+        </div>
+      </div>
+
+      <div class="variant-group">
+        <div class="variant-title">Вид 2: Випадаюче меню дій (Dropdown Action Menu)</div>
+        <div class="variant-note">Використовується не для вибору значення у форму, а для виклику команд керування об’єктом.</div>
+        <div class="demo-box">
+          <div class="dropdown-menu-wrap">
+            <button class="btn btn-outline" onclick="toggleDropdown()">Дії із замовленням #1042 ▾</button>
+            <div class="dropdown-list" id="orderMenu">
+              <a href="#dropdown" onclick="toggleDropdown()">Змінити час доставки</a>
+              <a href="#dropdown" onclick="toggleDropdown()">Додати листівку</a>
+              <a href="#dropdown" style="color: var(--danger);" onclick="toggleDropdown()">Скасувати замовлення</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. DATA GRID -->
+    <section id="datagrid" class="segment">
+      <div class="segment-header">
+        <h2>10. Data grid (Інтерактивна таблиця даних)</h2>
+        <span class="tag-html">&lt;table&gt; + JS</span>
+      </div>
+      <div class="theory-box">
+        <p><strong>Що це:</strong> Складний табличний компонент для відображення, аналізу та редагування структурованих наборів даних (рядки та стовпці).</p>
+        <p><strong>Для чого використовується:</strong> На відміну від звичайної статичної таблиці, Data Grid підтримує <strong>сортування</strong> за колонками, <strong>фільтрацію/пошук</strong>, масовий вибір рядків чекбоксами та швидке <strong>редагування комірок (inline-edit)</strong> прямо в таблиці.</p>
+      </div>
+
+      <div class="variant-group">
+        <div class="variant-title">Інтерактивна реалізація (Сортування + Пошук + Масовий вибір + Inline-редагування)</div>
+        <div class="variant-note">Спробуйте ввести запит у пошук, клікнути на заголовок стовпця для сортування або змінити коментар флориста кліком по тексту.</div>
+        <div class="demo-box">
+          <div class="grid-wrapper">
+            <div class="grid-controls">
+              <input type="search" id="gridSearch" class="input-outlined" placeholder="Пошук за букетом або коментарем..." onkeyup="filterGrid()">
+              <span style="font-size: 13px; color: var(--text-muted); align-self: center;">Клікніть на заголовок стовпця для сортування ↕</span>
+            </div>
+
+            <table class="data-grid" id="ordersGrid">
+              <thead>
+                <tr>
+                  <th style="width: 40px;"><input type="checkbox" onclick="selectAllRows(this)"></th>
+                  <th onclick="sortGrid(1)">Букет / Композиція ↕</th>
+                  <th onclick="sortGrid(2)">Коментар для флориста (редаговано) ↕</th>
+                  <th onclick="sortGrid(3)">Статус ↕</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><input type="checkbox" class="grid-row-cb"></td>
+                  <td>«Ніжність півоній» (21 шт.)</td>
+                  <td class="editable-cell" contenteditable="true" title="Натисніть, щоб відредагувати">Додати листівку «З днем народження»</td>
+                  <td><span class="badge badge-warning">Флорист збирає</span></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" class="grid-row-cb"></td>
+                  <td>«Весняний ранок» (15 шт.)</td>
+                  <td class="editable-cell" contenteditable="true" title="Натисніть, щоб відредагувати">Зателефонувати за 30 хв до доставки</td>
+                  <td><span class="badge badge-success">Доставлено</span></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" class="grid-row-cb"></td>
+                  <td>Монстера в керамічному кашпо</td>
+                  <td class="editable-cell" contenteditable="true" title="Натисніть, щоб відредагувати">Утеплити упаковку на дорогу</td>
+                  <td><span class="badge badge-info">Свіжа поставка</span></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" class="grid-row-cb"></td>
+                  <td>«Класика червоних троянд» (51 шт.)</td>
+                  <td class="editable-cell" contenteditable="true" title="Натисніть, щоб відредагувати">Стрічка бордового кольору</td>
+                  <td><span class="badge badge-danger">Скасовано</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // 1. Встановлення проміжного стану (indeterminate) для чекбокса
+    document.getElementById('flowers-indet').indeterminate = true;
+
+    // 2. Перемикання вкладок (Tabs)
+    function switchTab(groupName, index) {
+      const container = document.querySelector(`[data-tab-group="${groupName}"]`);
+      const buttons = container.querySelectorAll('button');
+      const contents = container.querySelectorAll('.tab-content');
+
+      buttons.forEach((btn, i) => btn.classList.toggle('active', i === index));
+      contents.forEach((content, i) => content.classList.toggle('active', i === index));
+    }
+
+    // 3. Відкриття/закриття випадаючого меню дій
+    function toggleDropdown() {
+      document.getElementById('orderMenu').classList.toggle('show');
+    }
+
+    window.addEventListener('click', function(e) {
+      if (!e.target.closest('.dropdown-menu-wrap')) {
+        document.getElementById('orderMenu').classList.remove('show');
+      }
+    });
+
+    // 4. Data grid: масове виділення рядків
+    function selectAllRows(masterCheckbox) {
+      document.querySelectorAll('.grid-row-cb').forEach(cb => {
+        cb.checked = masterCheckbox.checked;
+      });
+    }
+
+    // 5. Data grid: сортування за стовпцем
+    let sortDirection = true;
+    function sortGrid(colIndex) {
+      const tbody = document.querySelector('#ordersGrid tbody');
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+
+      rows.sort((rowA, rowB) => {
+        const textA = rowA.cells[colIndex].innerText.trim();
+        const textB = rowB.cells[colIndex].innerText.trim();
+        return sortDirection
+          ? textA.localeCompare(textB, 'uk')
+          : textB.localeCompare(textA, 'uk');
+      });
+
+      sortDirection = !sortDirection;
+      tbody.append(...rows);
+    }
+
+    // 6. Data grid: живий пошук
+    function filterGrid() {
+      const query = document.getElementById('gridSearch').value.toLowerCase();
+      const rows = document.querySelectorAll('#ordersGrid tbody tr');
+
+      rows.forEach(row => {
+        const rowText = row.innerText.toLowerCase();
+        row.style.display = rowText.includes(query) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
